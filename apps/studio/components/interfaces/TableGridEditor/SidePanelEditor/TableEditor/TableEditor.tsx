@@ -23,7 +23,6 @@ import { useSelectedProjectQuery } from 'hooks/misc/useSelectedProject'
 import { useUrlState } from 'hooks/ui/useUrlState'
 import { useProtectedSchemas } from 'hooks/useProtectedSchemas'
 import { usePHFlag } from 'hooks/ui/useFlag'
-import { useTablesQuery } from 'data/tables/tables-query'
 import { DOCS_URL } from 'lib/constants'
 import { useTableEditorStateSnapshot } from 'state/table-editor'
 import { Badge, Checkbox, Input, SidePanel } from 'ui'
@@ -102,11 +101,6 @@ export const TableEditor = ({
    * - `undefined`: posthog still loading
    */
   const tableQuickstartVariant = usePHFlag<QuickstartVariant | false | undefined>('tableQuickstart')
-
-  const { data: tables } = useTablesQuery({
-    projectRef: project?.ref,
-    connectionString: project?.connectionString,
-  })
 
   const [quickstartDismissed, setQuickstartDismissed] = useLocalStorage(
     LOCAL_STORAGE_KEYS.TABLE_QUICKSTART_DISMISSED,
