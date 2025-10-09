@@ -111,7 +111,6 @@ export const HomeV2 = () => {
           />
         </ScaffoldSection>
       </ScaffoldContainer>
-
       {!isPaused && (
         <ScaffoldContainer size="large">
           <ScaffoldSection isFullWidth className="gap-16 pb-32">
