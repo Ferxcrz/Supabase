@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { Loader2 } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 import { ComposedChart } from 'components/ui/Charts/ComposedChart'
 import type { ChartHighlightAction } from 'components/ui/Charts/ChartHighlightActions'
@@ -24,6 +24,7 @@ export interface ReportChartV2Props {
   syncId?: string
   filters?: any
   highlightActions?: ChartHighlightAction[]
+  queryKeys?: string[]
 }
 
 export const ReportChartV2 = ({
@@ -37,6 +38,7 @@ export const ReportChartV2 = ({
   syncId,
   filters,
   highlightActions,
+  queryKeys,
 }: ReportChartV2Props) => {
   const { data: org } = useSelectedOrganizationQuery()
   const { plan: orgPlan } = useCurrentOrgPlan()
@@ -53,19 +55,21 @@ export const ReportChartV2 = ({
     error,
     isFetching,
   } = useQuery(
-    [
-      'projects',
-      projectRef,
-      'report-v2',
-      { reportId: report.id, startDate, endDate, interval, filters },
-    ],
+    queryKeys && queryKeys.length > 0
+      ? [
+          'projects',
+          projectRef,
+          'report-v2',
+          ...queryKeys,
+          { startDate, endDate, interval, filters },
+        ]
+      : ['projects', projectRef, 'report-v2', report.id, { startDate, endDate, interval, filters }],
     async () => {
       return await report.dataProvider(projectRef, startDate, endDate, interval, filters)
     },
     {
       enabled: Boolean(projectRef && canFetch && isAvailable && !report.hide),
       refetchOnWindowFocus: false,
-      staleTime: 0,
     }
   )
 
