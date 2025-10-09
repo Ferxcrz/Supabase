@@ -11,6 +11,8 @@ import { getFlattenedSections } from '~/features/docs/Reference.generated.single
 import { generateOpenGraphImageMeta } from '~/features/seo/openGraph'
 import { BASE_PATH } from '~/lib/constants'
 
+const { metadataTitle } = getCustomContent(['metadata:title'])
+
 export interface AbbrevApiReferenceSection {
   id: string
   type: string
@@ -155,7 +157,7 @@ export async function generateReferenceMetadata(
     })
 
     return {
-      title: `${displayName} API Reference | Supabase Docs`,
+      title: `${displayName} API Reference | ${metadataTitle || 'Supabase'}`,
       description: `API reference for the ${displayName} Supabase SDK`,
       ...(slug.length > 0
         ? {
